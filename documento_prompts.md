@@ -13,8 +13,9 @@
 Durante el desarrollo del proyecto, hemos utilizado la IA como **copiloto técnico**, no como
 sustituto del trabajo propio. Cada respuesta generada por Claude la hemos leído, probado y
 modificado para adaptarla a la idea del juego, a la estética sevillana que queríamos y al
-nivel de exigencia que pide la actividad. Estos son los **8 prompts más relevantes** del
-desarrollo, ordenados aproximadamente por el momento en que los utilizamos.
+nivel de exigencia que pide la actividad. Estos son los **9 prompts principales**
+del desarrollo, más una iteración posterior de mejoras de UX, ordenados
+aproximadamente por el momento en que los utilizamos.
 
 ---
 
@@ -176,6 +177,104 @@ quedó más limpia.
 del Guadalquivir* (≥95), ⚜ *Caballero de la Giralda* (≥75), 🌹 *Aprendiz de azulejero*
 (≥55) y 🍊 *Cazador de azahares* (<55). Los integramos tal cual porque cuadraban con
 el tono narrativo del juego.
+
+---
+
+## Prompt 9 — Integración de un mapa GPS interactivo de Sevilla
+
+> *Quiero añadir entre cada reto del juego una pantalla intermedia con un mapa GPS
+> interactivo de Sevilla que muestre la posición real de las 5 paradas, marque cuáles
+> están ya visitadas (en oro con check), cuál es la actual (terracota pulsante) y
+> cuáles son futuras (gris), y dibuje la ruta dorada conforme se avanza. El requisito
+> es que el juego siga siendo un único archivo HTML sin dependencias externas en
+> tiempo de ejecución, por si en el aula falla el wifi durante la presentación.
+> ¿Qué librería de mapas me recomiendas y cómo la integro?*
+
+**Uso:** Añadir un módulo de "navegación GPS" al juego.
+
+**Lo que aportó la IA:** Recomendó **Leaflet 1.9.4** con tiles de OpenStreetMap
+(libre, sin API key) y propuso dos opciones para integrarlo:
+
+1. Cargarlo desde CDN (unpkg.com) — más sencillo pero requiere internet.
+2. **Descargarlo con `npm pack leaflet@1.9.4` y embeber el JS y CSS inline en el
+   HTML** — más pesado (+162 KB) pero 100 % offline.
+
+Elegimos la opción 2 por la razón que ya teníamos clara: si en el aula falla el
+wifi durante la defensa, el mapa también funciona. El archivo final pasa de 38 KB
+a 206 KB, completamente asumible.
+
+Además, la IA nos dio el código para:
+
+- Inicializar el mapa con `L.map().setView()` centrado en Sevilla.
+- Crear **marcadores personalizados con `L.divIcon`** en lugar de los iconos por
+  defecto, usando nuestra paleta de colores (terracota / oro / gris).
+- Dibujar la **ruta entre paradas visitadas con `L.polyline`** y un patrón punteado
+  dorado.
+- **Calcular distancias reales** entre paradas con la fórmula de **Haversine**:
+
+```javascript
+function distanciaMetros(a, b) {
+  const R = 6371000;
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 +
+            Math.cos(a.lat * rad) * Math.cos(b.lat * rad) *
+            Math.sin(dLng / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+}
+```
+
+**Cambios que hicimos sobre la primera propuesta:**
+
+- La IA proponía centrar el mapa en el destino actual (`setView`), pero al jugador
+  no le daba contexto del recorrido completo. Lo cambiamos por `fitBounds` con los
+  5 puntos para que **siempre se vean los 5 destinos de Sevilla a la vez**.
+- Añadimos una **comprobación de fallback**: si Leaflet no se carga (offline + sin
+  embebido), se muestra un mensaje con las coordenadas en texto y el botón "Llegar"
+  sigue funcionando. Así el juego nunca se queda bloqueado por culpa del mapa.
+- Las coordenadas GPS las verificamos a mano con Google Maps para que las posiciones
+  fueran exactas.
+
+**Iteración posterior — mejoras de UX del mapa:**
+
+Después de la primera versión, le pedimos tres mejoras concretas:
+
+> *Quiero mejorar el mapa con tres cosas: (1) el marcador del destino actual no me
+> convence como círculo plano, lo quiero como un pin estilo Google Maps (forma de
+> gota) en SVG que caiga desde arriba con efecto rebote y flote suavemente; (2) que
+> al hacer clic sobre el pin se entre directamente al reto sin pasar por el botón
+> Llegar; (3) las tiles de OpenStreetMap son demasiado modernas y rompen la estética
+> de papel envejecido del juego, ¿cómo las puedo dejar en tonos sepia sin tener que
+> usar un servidor de tiles distinto?*
+
+La IA aportó:
+
+1. **El pin SVG** con forma de gota (`<path>` parametrizado), gradiente terracota
+   y un círculo interior con el número de la parada. Lo combinamos con dos
+   animaciones CSS: `pinCae` (caída con rebote usando
+   `cubic-bezier(0.34, 1.56, 0.64, 1)`) y `pinFlota` (movimiento vertical suave
+   en bucle), más una sombra pseudoelemento que se contrae cuando el pin sube.
+2. **Click handler**: `marker.on("click", entrarAlReto)` directamente sobre el
+   marcador de Leaflet, más un **tooltip permanente** (`bindTooltip` con
+   `permanent: true`) que indica *"Pulsa para llegar →"*.
+3. **El truco más elegante**: aplicar un filtro CSS sobre el panel de tiles de
+   Leaflet, sin cambiar de proveedor de tiles:
+
+```css
+.mapa-contenedor .leaflet-tile-pane {
+  filter: sepia(0.55) saturate(0.85) hue-rotate(-8deg) brightness(0.97) contrast(1.05);
+}
+```
+
+   Las calles de Sevilla se siguen viendo perfectamente legibles, pero quedan en
+   tonos cálidos que casan con el papel envejecido del juego.
+
+**Detalle que tuvimos que ajustar nosotros:** la primera vez pusimos el tooltip
+encima del pin (`direction: "top"`), pero los marcadores 1, 2 y 4 están a menos
+de 200 m unos de otros (Giralda, Real Alcázar y Patio de los Naranjos están todos
+en el casco histórico), así que el tooltip tapaba a los vecinos. Lo movimos a la
+derecha (`direction: "right"`) y resuelto.
 
 ---
 

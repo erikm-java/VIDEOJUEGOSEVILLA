@@ -9,15 +9,17 @@
 
 **El Tesoro de Sevilla** es una aventura narrativa web en la que el jugador recorre
 cinco lugares emblemáticos de la ciudad resolviendo, en cada parada, un reto técnico
-del ámbito ASIX/SMX.
+del ámbito ASIX/SMX. Entre reto y reto, **un mapa GPS interactivo de Sevilla** muestra
+la posición real de cada destino, la distancia entre ellos y la ruta dibujada
+conforme se avanza.
 
-| # | Lugar | Reto técnico |
-|---|------------------------|--------------------------------|
-| 1 | La Giralda | Redes — máscara de subred a partir de notación CIDR |
-| 2 | El Real Alcázar | Bases de datos — consulta SQL básica |
-| 3 | Plaza de España | Ciberseguridad — descifrado César |
-| 4 | Patio de los Naranjos | Sistemas — comando bash con opciones combinadas |
-| 5 | La Torre del Oro | Sistemas — conversión binario → decimal |
+| # | Lugar | Coordenadas | Reto técnico |
+|---|------------------------|-------------------|--------------------------------|
+| 1 | La Giralda | 37.3858°N, 5.9928°O | Redes — máscara de subred CIDR |
+| 2 | El Real Alcázar | 37.3829°N, 5.9905°O | Bases de datos — consulta SQL |
+| 3 | Plaza de España | 37.3772°N, 5.9869°O | Ciberseguridad — cifrado César |
+| 4 | Patio de los Naranjos | 37.3863°N, 5.9931°O | Sistemas — comandos bash |
+| 5 | La Torre del Oro | 37.3825°N, 5.9962°O | Sistemas — conversión binaria |
 
 La narrativa cose el todo: un grupo de "hackers del Guadalquivir" ha escondido el
 tesoro de Sevilla tras cinco cerraduras digitales y solo desbloqueándolas se accede al
@@ -42,10 +44,23 @@ El juego es un **único archivo HTML** sin dependencias externas. Para jugar:
   puras, validadores específicos por nivel.
 - **SVG inline** para los emblemas de cada parada (todos hechos a mano, sin imágenes
   externas).
-- **Sin librerías ni frameworks** — todo en un solo `.html` autosuficiente.
+- **Leaflet 1.9.4** embebido inline + **OpenStreetMap** para el mapa GPS interactivo
+  de Sevilla. Con cobertura de tiles cuando hay internet, y degradación gracil a
+  coordenadas y marcadores en blanco si no la hay.
+- **Cálculo Haversine** en JS puro para mostrar las distancias reales en metros
+  entre las paradas.
+- **Sin frameworks ni librerías externas en tiempo de ejecución** — todo en un solo
+  `.html` autosuficiente de ~206 KB.
 
 ## 4. Mecánicas
 
+- **Flujo del juego:** Portada → Mapa de Sevilla → Reto → Mapa → Reto → … → Final.
+  Entre cada reto, el jugador ve un mapa real de la ciudad con su progreso.
+- **Mapa GPS interactivo:** 5 marcadores con coordenadas reales. Verde-oro
+  con ✓ = visitado. Terracota pulsante = destino actual. Gris = futuro. La
+  ruta entre paradas se dibuja con polilínea dorada según se avanza.
+- **Distancias reales:** se calculan mediante la fórmula de Haversine entre las
+  coordenadas GPS de cada parada.
 - **Sistema de puntos:** 20 por nivel resuelto al primer intento sin pistas. Cada
   intento fallido resta 3 puntos. Cada pista pedida resta 4 puntos.
 - **Bonus por partida perfecta:** +10 puntos si terminas sin fallos ni pistas.
@@ -58,9 +73,11 @@ El juego es un **único archivo HTML** sin dependencias externas. Para jugar:
 
 ```
 .
-├── tesoro_de_sevilla.html      ← código fuente del juego
-├── documento_prompts.md        ← documento de los 8 prompts utilizados
+├── tesoro_de_sevilla.html      ← código fuente del juego (206 KB, autosuficiente)
+├── documento_prompts.md        ← documento de los prompts utilizados
 ├── captura_portada.png         ← captura de la pantalla de inicio
+├── captura_mapa_inicial.png    ← captura del mapa GPS al empezar (5 destinos)
+├── captura_mapa_ruta.png       ← captura del mapa con la ruta dibujada
 ├── captura_nivel.png           ← captura de un nivel en juego (La Giralda)
 ├── captura_pista.png           ← captura con el sistema de pistas activo
 ├── captura_final.png           ← captura de la pantalla de victoria
