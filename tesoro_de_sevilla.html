@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Tesoro de Sevilla · Búsqueda técnica desde la Giralda hasta la Torre del Oro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       EL TESORO DE SEVILLA
+       Aventura narrativa con retos ASIX
+       Proyecto de movilidad educativa — SMX / ASIX
+       ============================================================ */
+
+    :root {
+      --parchment:   #f1e3c8;
+      --parchment-2: #ead4ad;
+      --ink:         #2a1a0d;
+      --ink-soft:    #4d3823;
+      --terracota:   #c8521c;
+      --terracota-2: #a23d11;
+      --oro:         #d4a017;
+      --oro-suave:   #e8c558;
+      --azulejo:     #1d4f7c;
+      --azulejo-2:   #143a5c;
+      --carmesi:     #6b1d14;
+      --verde-naranjo:#3d6b3a;
+      --shadow:      0 14px 40px rgba(60, 30, 10, 0.28);
+      --shadow-soft: 0 6px 18px rgba(60, 30, 10, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'EB Garamond', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(200, 82, 28, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(29, 79, 124, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(212, 160, 23, 0.10) 0%, transparent 55%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Textura de papel envejecido mediante un SVG inline */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0  0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    /* ================ TIPOGRAFÍA ================ */
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin: 0;
+      color: var(--ink);
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; }
+    h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1.1; }
+    h3 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700; }
+    p { line-height: 1.6; font-size: 1.05rem; }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* ================ TARJETA CENTRAL ================ */
+    .escena {
+      width: 100%;
+      max-width: 880px;
+      background: linear-gradient(180deg, #fdf3da 0%, #f1e3c8 100%);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      animation: aparecer 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Borde decorativo de azulejos en la parte superior */
+    .escena::before {
+      content: "";
+      display: block;
+      height: 14px;
+      background:
+        linear-gradient(90deg,
+          var(--terracota) 0 12.5%,
+          var(--oro) 12.5% 25%,
+          var(--azulejo) 25% 37.5%,
+          var(--carmesi) 37.5% 50%,
+          var(--terracota) 50% 62.5%,
+          var(--oro) 62.5% 75%,
+          var(--azulejo) 75% 87.5%,
+          var(--carmesi) 87.5% 100%);
+    }
+
+    .escena__contenido {
+      padding: 36px clamp(24px, 4vw, 56px) 48px;
+    }
+
+    /* ================ CABECERA INTERNA ================ */
+    .cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(42, 26, 13, 0.18);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+    }
+    .cabecera__meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+    .cabecera__meta strong { color: var(--terracota-2); font-weight: 700; }
+
+    /* ================ PANTALLA DE INICIO ================ */
+    .portada__cinta {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--carmesi);
+      background: rgba(212, 160, 23, 0.18);
+      padding: 6px 14px;
+      border: 1px solid rgba(107, 29, 20, 0.25);
+      margin-bottom: 16px;
+    }
+    .portada h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .portada h1 .acento { color: var(--terracota-2); font-style: italic; }
+    .portada__subtitulo {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+    .portada__intro {
+      font-size: 1.08rem;
+      max-width: 65ch;
+      margin-bottom: 28px;
+      padding: 20px 24px;
+      background: rgba(232, 197, 88, 0.12);
+      border-left: 3px solid var(--oro);
+    }
+    .portada__etapas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .etapa-card {
+      padding: 14px 12px;
+      background: rgba(253, 243, 218, 0.7);
+      border: 1px solid rgba(42, 26, 13, 0.15);
+      text-align: center;
+    }
+    .etapa-card__num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--terracota);
+      line-height: 1;
+    }
+    .etapa-card__nombre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    /* ================ EMBLEMA SVG POR ESCENA ================ */
+    .emblema {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(60, 30, 10, 0.2));
+    }
+
+    /* ================ NARRATIVA ================ */
+    .narrativa {
+      font-size: 1.12rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      color: var(--ink);
+    }
+    .narrativa em {
+      color: var(--terracota-2);
+      font-style: italic;
+    }
+
+    /* ================ RETO ================ */
+    .reto {
+      background: linear-gradient(180deg, #fdf3da 0%, #f4e2bf 100%);
+      border: 1px solid rgba(107, 29, 20, 0.2);
+      border-radius: 2px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .reto::before {
+      content: "✦ Reto técnico";
+      position: absolute;
+      top: -11px;
+      left: 20px;
+      background: var(--parchment);
+      padding: 0 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--carmesi);
+    }
+    .reto__enunciado {
+      font-size: 1.08rem;
+      margin: 0 0 14px;
+    }
+    .reto__codigo {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--ink);
+      color: var(--parchment);
+      padding: 14px 18px;
+      border-radius: 2px;
+      font-size: 0.95rem;
+      margin: 12px 0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .reto__codigo .clave { color: var(--oro-suave); }
+    .reto__codigo .literal { color: #92d088; }
+    .reto__codigo .comentario { color: #8b8175; font-style: italic; }
+
+    /* ================ FORMULARIO ================ */
+    .form-respuesta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .form-respuesta input {
+      flex: 1 1 280px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      border: 1px solid rgba(42, 26, 13, 0.3);
+      background: #fffaf0;
+      color: var(--ink);
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-respuesta input:focus {
+      border-color: var(--terracota);
+      box-shadow: 0 0 0 3px rgba(200, 82, 28, 0.2);
+    }
+    .form-respuesta input::placeholder { color: rgba(42, 26, 13, 0.35); }
+
+    button {
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 2px;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      font-weight: 700;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
+    .btn-principal {
+      background: var(--terracota);
+      color: #fff7e8;
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-principal:hover { background: var(--terracota-2); }
+
+    .btn-secundario {
+      background: transparent;
+      color: var(--ink-soft);
+      border: 1px solid rgba(42, 26, 13, 0.3);
+    }
+    .btn-secundario:hover { background: rgba(42, 26, 13, 0.06); }
+
+    .btn-oro {
+      background: var(--oro);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-oro:hover { background: var(--oro-suave); }
+
+    /* ================ FEEDBACK ================ */
+    .feedback {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 2px;
+      font-size: 1rem;
+      animation: feedbackIn 0.35s ease-out;
+    }
+    @keyframes feedbackIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .feedback.ok {
+      background: rgba(61, 107, 58, 0.15);
+      border-left: 3px solid var(--verde-naranjo);
+      color: #25401f;
+    }
+    .feedback.fail {
+      background: rgba(107, 29, 20, 0.12);
+      border-left: 3px solid var(--carmesi);
+      color: var(--carmesi);
+    }
+    .feedback.pista {
+      background: rgba(212, 160, 23, 0.15);
+      border-left: 3px solid var(--oro);
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    /* ================ ACCIONES INFERIORES ================ */
+    .acciones {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .acciones__hint-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      margin-left: auto;
+    }
+
+    /* ================ PROGRESO ================ */
+    .progreso {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+    .progreso__paso {
+      flex: 1;
+      height: 4px;
+      background: rgba(42, 26, 13, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .progreso__paso.activo {
+      background: var(--terracota);
+    }
+    .progreso__paso.completado {
+      background: var(--oro);
+    }
+
+    /* ================ PANTALLA FINAL ================ */
+    .final {
+      text-align: center;
+    }
+    .final h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      margin-bottom: 8px;
+    }
+    .final h1 .acento { color: var(--oro); font-style: italic; }
+    .final__lema {
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 32px;
+    }
+    .final__cofre {
+      width: 200px;
+      height: 200px;
+      margin: 10px auto 24px;
+      animation: brilloOro 2.4s ease-in-out infinite;
+    }
+    @keyframes brilloOro {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(212, 160, 23, 0.4)); transform: scale(1); }
+      50%      { filter: drop-shadow(0 0 28px rgba(212, 160, 23, 0.8)); transform: scale(1.03); }
+    }
+    .resumen {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin: 24px 0 32px;
+    }
+    .resumen__item {
+      padding: 18px 14px;
+      background: rgba(253, 243, 218, 0.7);
+      border: 1px solid rgba(42, 26, 13, 0.15);
+    }
+    .resumen__valor {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--terracota);
+      line-height: 1;
+    }
+    .resumen__valor.dorado { color: var(--oro); }
+    .resumen__etiqueta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    .ranking {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      text-align: left;
+      padding: 22px 26px;
+      border: 1px dashed rgba(107, 29, 20, 0.3);
+    }
+    .ranking h3 {
+      text-align: center;
+      margin-bottom: 14px;
+      color: var(--carmesi);
+    }
+    .ranking__nivel {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--terracota-2);
+    }
+
+    /* ================ UTILIDADES ================ */
+    .oculto { display: none !important; }
+
+    @media (max-width: 600px) {
+      .escena__contenido { padding: 28px 20px 36px; }
+      .form-respuesta input { flex: 1 1 100%; }
+      .acciones { flex-direction: column; align-items: stretch; }
+      .acciones__hint-counter { margin-left: 0; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+
+  <script>
+    /* ============================================================
+       EL TESORO DE SEVILLA — Lógica del juego
+       ============================================================ */
+
+    // -------- DATOS DE LOS NIVELES --------
+    const NIVELES = [
+      {
+        nombre: "La Giralda",
+        emblema: emblemaGiralda(),
+        narrativa: `Estás al pie de <em>la Giralda</em>, el antiguo alminar almohade convertido en campanario.
+          Mirando hacia arriba, descubres que en lo alto hay una <em>antena Wi-Fi</em> oculta que emite
+          señales codificadas. Para sintonizarla y captar la primera pista del tesoro,
+          necesitas configurar tu equipo en la misma subred que la red secreta.`,
+        ambito: "Redes — Subnetting",
+        enunciado: `La red secreta usa el rango <span class="mono">192.168.10.0/24</span>.
+          ¿Cuál es la <strong>máscara de subred en notación decimal con puntos</strong>?`,
+        ejemploCodigo: `<span class="comentario"># Comando útil para verificar tu configuración</span>
+<span class="clave">ip</span> addr show eth0
+<span class="comentario"># Ejemplo de máscara con notación CIDR /16:</span>
+<span class="literal">255.255.0.0</span>`,
+        placeholder: "255.x.x.x",
+        validar: (r) => r.replace(/\s/g, "") === "255.255.255.0",
+        solucion: "255.255.255.0",
+        pistas: [
+          "Una /24 indica que los 24 primeros bits de la máscara están a 1.",
+          "Cada octeto son 8 bits. Si los 24 primeros bits están a 1, los tres primeros octetos valen 255 y el último, 0."
+        ]
+      },
+      {
+        nombre: "El Real Alcázar",
+        emblema: emblemaAlcazar(),
+        narrativa: `Cruzas la <em>Puerta del León</em> y entras en el Real Alcázar. Entre los arrayanes
+          del Patio del Crucero encuentras un mosaico que esconde una <em>base de datos olvidada</em>
+          de los Reyes Católicos. Si quieres saber quién mandó construir la Torre del Oro,
+          tendrás que escribir tú mismo la consulta.`,
+        ambito: "Bases de datos — SQL",
+        enunciado: `La tabla <span class="mono">monumentos</span> tiene los campos
+          <span class="mono">obra</span> y <span class="mono">mandante</span>.
+          Escribe la consulta SQL que devuelva el campo <span class="mono">mandante</span>
+          de la fila donde <span class="mono">obra</span> sea exactamente <span class="mono">'Torre del Oro'</span>.`,
+        ejemploCodigo: `<span class="comentario">-- Estructura de la tabla:</span>
+<span class="clave">CREATE TABLE</span> monumentos (
+  id   <span class="clave">INT</span> <span class="clave">PRIMARY KEY</span>,
+  obra <span class="clave">VARCHAR</span>(80),
+  mandante <span class="clave">VARCHAR</span>(80)
+);
+
+<span class="comentario">-- Tu consulta aquí ↓</span>`,
+        placeholder: "SELECT ... FROM ... WHERE ...",
+        validar: (r) => {
+          const norm = r.toLowerCase().replace(/\s+/g, " ").replace(/;+$/g, "").trim();
+          // Aceptamos variantes con comillas dobles o simples
+          const patron = /^select\s+mandante\s+from\s+monumentos\s+where\s+obra\s*=\s*['"]torre del oro['"]$/i;
+          return patron.test(norm);
+        },
+        solucion: "SELECT mandante FROM monumentos WHERE obra = 'Torre del Oro';",
+        pistas: [
+          "La sintaxis básica es: SELECT campo FROM tabla WHERE condición;",
+          "El valor en el WHERE va entre comillas porque es texto: 'Torre del Oro'."
+        ]
+      },
+      {
+        nombre: "Plaza de España",
+        emblema: emblemaPlazaEspana(),
+        narrativa: `Llegas a la <em>Plaza de España</em>, con sus bancos de azulejos dedicados a cada
+          provincia. En el banco de Sevilla descubres una inscripción cifrada que ningún turista
+          ha sabido leer. Recuerdas que los almohades, igual que los antiguos romanos,
+          a veces escondían mensajes con un <em>desplazamiento de letras</em>.`,
+        ambito: "Ciberseguridad — Cifrado César",
+        enunciado: `El siguiente mensaje está cifrado con un César con desplazamiento <strong>+3</strong>
+          (cada letra se ha sustituido por la que está 3 posiciones después en el abecedario).
+          Descífralo:`,
+        ejemploCodigo: `<span class="comentario"># Mensaje cifrado:</span>
+<span class="literal">"VHYLOOD HV PDJLD"</span>
+
+<span class="comentario"># Pista: A→D, B→E, C→F...
+# Para descifrar, vuelve atrás 3 posiciones.</span>`,
+        placeholder: "Escribe el mensaje descifrado",
+        validar: (r) => {
+          const norm = r.toUpperCase().replace(/[^A-ZÑ ]/g, "").replace(/\s+/g, " ").trim();
+          return norm === "SEVILLA ES MAGIA";
+        },
+        solucion: "SEVILLA ES MAGIA",
+        pistas: [
+          "V → S, H → E, Y → V... la primera palabra empieza por SEV.",
+          "Las tres palabras son: SEVILLA · ES · MAGIA."
+        ]
+      },
+      {
+        nombre: "Patio de los Naranjos",
+        emblema: emblemaCatedral(),
+        narrativa: `Bajo la sombra de los naranjos centenarios junto a la Catedral, encuentras un
+          pergamino enrollado en un nudo de cuerda. Alguien lo ha dejado para ti. Está escrito
+          a medias y dice: <em>«El nombre del fichero oculto solo lo verás si invocas el comando
+          correcto sobre el directorio. Combina ver todo con ver detallado.»</em>`,
+        ambito: "Sistemas — Bash / Linux",
+        enunciado: `Escribe el <strong>comando completo de Linux</strong> que muestra
+          <strong>todos</strong> los archivos de un directorio (incluidos los ocultos)
+          en formato <strong>detallado / listado largo</strong>.`,
+        ejemploCodigo: `<span class="comentario"># Ejemplo del listado normal (no es la respuesta):</span>
+<span class="clave">$</span> ls
+README.md  src  docs
+
+<span class="comentario"># Lo que necesitamos es ver TAMBIÉN los ocultos
+# (los que empiezan por punto) y en formato largo.</span>`,
+        placeholder: "ls ...",
+        validar: (r) => {
+          const norm = r.toLowerCase().replace(/\s+/g, " ").trim();
+          // Acepta: ls -la, ls -al, ls -a -l, ls -l -a
+          const variantes = [
+            "ls -la", "ls -al", "ls -a -l", "ls -l -a",
+            "ls --all -l", "ls -l --all"
+          ];
+          return variantes.includes(norm);
+        },
+        solucion: "ls -la",
+        pistas: [
+          "El comando base es ls. Necesitas dos opciones combinadas.",
+          "La opción -a muestra todos (incluidos ocultos) y -l el formato largo."
+        ]
+      },
+      {
+        nombre: "La Torre del Oro",
+        emblema: emblemaTorreOro(),
+        narrativa: `Has llegado a la <em>Torre del Oro</em>, junto al Guadalquivir. La puerta está
+          cerrada con un panel antiguo de doce bombillas que se encienden en una secuencia
+          binaria. El tesoro está al otro lado. Para abrir, traduce el código binario
+          al sistema que tú entiendes: <em>el decimal</em>.`,
+        ambito: "Sistemas — Numeración binaria",
+        enunciado: `Convierte el siguiente número binario a <strong>decimal</strong>:`,
+        ejemploCodigo: `<span class="comentario"># Recuerda las potencias de 2, de derecha a izquierda:
+# 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</span>
+
+<span class="literal">1010101</span><sub style="font-size:0.7em">2</sub> = ?<sub style="font-size:0.7em">10</sub>`,
+        placeholder: "Número decimal",
+        validar: (r) => r.replace(/\s/g, "") === "85",
+        solucion: "85",
+        pistas: [
+          "Suma las potencias de 2 en las posiciones donde hay un 1.",
+          "1·64 + 0·32 + 1·16 + 0·8 + 1·4 + 0·2 + 1·1 = ?"
+        ]
+      }
+    ];
+
+    // -------- ESTADO DEL JUEGO --------
+    const estado = {
+      pantalla: "portada",       // portada | jugando | final
+      nivelActual: 0,
+      puntos: 0,
+      fallos: 0,
+      pistasUsadas: 0,
+      pistasNivel: 0,            // pistas usadas en el nivel actual
+      intentosNivel: 0,
+      tiempoInicio: null,
+      tiempoFinal: null,
+    };
+
+    const PUNTOS_BASE       = 20;   // Por nivel resuelto sin pistas y al primer intento
+    const PENAL_FALLO       = 3;
+    const PENAL_PISTA       = 4;
+    const BONUS_PERFECTO    = 10;   // Si terminas sin pistas ni fallos
+
+    // -------- RENDER PRINCIPAL --------
+    function render() {
+      const app = document.getElementById("app");
+      app.innerHTML = "";
+
+      if (estado.pantalla === "portada")  app.appendChild(renderPortada());
+      if (estado.pantalla === "jugando")  app.appendChild(renderNivel());
+      if (estado.pantalla === "final")    app.appendChild(renderFinal());
+    }
+
+    // -------- PORTADA --------
+    function renderPortada() {
+      const div = document.createElement("div");
+      div.className = "escena portada";
+      div.innerHTML = `
+        <div class="escena__contenido">
+          <span class="portada__cinta">Movilidad · Sevilla · SMX-ASIX</span>
+          <h1>El tesoro de <span class="acento">Sevilla</span></h1>
+          <p class="portada__subtitulo">
+            Una búsqueda técnica desde la Giralda hasta la Torre del Oro
+          </p>
+
+          <div class="portada__intro">
+            Los hackers del Guadalquivir han escondido el <strong>tesoro de Sevilla</strong>
+            tras cinco cerraduras digitales repartidas por la ciudad.
+            Solo quien domine las redes, las bases de datos, la criptografía,
+            los sistemas y el binario podrá recuperarlo. ¿Estás preparado?
+          </div>
+
+          <div class="portada__etapas">
+            ${NIVELES.map((n, i) => `
+              <div class="etapa-card">
+                <div class="etapa-card__num">${i + 1}</div>
+                <div class="etapa-card__nombre">${n.nombre}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <button class="btn-principal" onclick="iniciarPartida()">Comenzar la búsqueda →</button>
+        </div>
+      `;
+      return div;
+    }
+
+    // -------- NIVEL --------
+    function renderNivel() {
+      const nivel = NIVELES[estado.nivelActual];
+      const div = document.createElement("div");
+      div.className = "escena";
+      div.innerHTML = `
+        <div class="escena__contenido">
+
+          <div class="progreso">
+            ${NIVELES.map((_, i) => {
+              if (i < estado.nivelActual) return '<div class="progreso__paso completado"></div>';
+              if (i === estado.nivelActual) return '<div class="progreso__paso activo"></div>';
+              return '<div class="progreso__paso"></div>';
+            }).join("")}
+          </div>
+
+          <div class="cabecera">
+            <div class="cabecera__meta">
+              Escena <strong>${estado.nivelActual + 1}</strong> de ${NIVELES.length}
+              · ${nivel.ambito}
+            </div>
+            <div class="cabecera__meta">
+              Puntos · <strong>${estado.puntos}</strong>
+            </div>
+          </div>
+
+          ${nivel.emblema}
+
+          <h2 style="text-align:center; margin-bottom: 20px;">${nivel.nombre}</h2>
+
+          <p class="narrativa">${nivel.narrativa}</p>
+
+          <div class="reto">
+            <p class="reto__enunciado">${nivel.enunciado}</p>
+            <pre class="reto__codigo">${nivel.ejemploCodigo}</pre>
+
+            <form class="form-respuesta" onsubmit="comprobar(event)">
+              <input
+                type="text"
+                id="respuesta"
+                placeholder="${nivel.placeholder}"
+                autocomplete="off"
+                spellcheck="false"
+                autofocus
+              />
+              <button type="submit" class="btn-principal">Comprobar</button>
+            </form>
+
+            <div id="feedback"></div>
+
+            <div class="acciones">
+              <button class="btn-secundario" onclick="mostrarPista()">Pedir pista</button>
+              <span class="acciones__hint-counter">
+                Pistas en este nivel: <strong id="contadorPistas">${estado.pistasNivel}</strong>/2
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+      return div;
+    }
+
+    // -------- FINAL --------
+    function renderFinal() {
+      const seg = Math.round((estado.tiempoFinal - estado.tiempoInicio) / 1000);
+      const min = Math.floor(seg / 60);
+      const rs  = seg % 60;
+      const tiempoStr = `${min}:${String(rs).padStart(2, "0")}`;
+
+      let bonus = 0;
+      if (estado.fallos === 0 && estado.pistasUsadas === 0) {
+        bonus = BONUS_PERFECTO;
+        estado.puntos += bonus;
+      }
+
+      let nivelLogro;
+      if (estado.puntos >= 95)      nivelLogro = "🏆 Maestro alcaide del Guadalquivir";
+      else if (estado.puntos >= 75) nivelLogro = "⚜ Caballero de la Giralda";
+      else if (estado.puntos >= 55) nivelLogro = "🌹 Aprendiz de azulejero";
+      else                          nivelLogro = "🍊 Cazador de azahares";
+
+      const div = document.createElement("div");
+      div.className = "escena final";
+      div.innerHTML = `
+        <div class="escena__contenido">
+          ${emblemaCofre()}
+          <h1>¡Has abierto <span class="acento">el cofre</span>!</h1>
+          <p class="final__lema">
+            El tesoro de Sevilla es el conocimiento que has empleado para encontrarlo.
+          </p>
+
+          <div class="resumen">
+            <div class="resumen__item">
+              <div class="resumen__valor dorado">${estado.puntos}</div>
+              <div class="resumen__etiqueta">Puntos finales</div>
+            </div>
+            <div class="resumen__item">
+              <div class="resumen__valor">${tiempoStr}</div>
+              <div class="resumen__etiqueta">Tiempo total</div>
+            </div>
+            <div class="resumen__item">
+              <div class="resumen__valor">${estado.fallos}</div>
+              <div class="resumen__etiqueta">Intentos fallidos</div>
+            </div>
+            <div class="resumen__item">
+              <div class="resumen__valor">${estado.pistasUsadas}</div>
+              <div class="resumen__etiqueta">Pistas pedidas</div>
+            </div>
+          </div>
+
+          ${bonus > 0 ? `<p style="color: var(--verde-naranjo); font-weight: 600;">
+            🎖 ¡Bonus por partida perfecta! +${bonus} puntos
+          </p>` : ""}
+
+          <div class="ranking">
+            <h3>Rango obtenido</h3>
+            <p class="ranking__nivel">${nivelLogro}</p>
+          </div>
+
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn-oro" onclick="reiniciar()">Jugar otra vez</button>
+            <button class="btn-secundario" onclick="estado.pantalla='portada'; render();">Volver a la portada</button>
+          </div>
+        </div>
+      `;
+      return div;
+    }
+
+    // -------- LÓGICA DE JUEGO --------
+    function iniciarPartida() {
+      estado.pantalla    = "jugando";
+      estado.nivelActual = 0;
+      estado.puntos      = 0;
+      estado.fallos      = 0;
+      estado.pistasUsadas= 0;
+      estado.pistasNivel = 0;
+      estado.intentosNivel = 0;
+      estado.tiempoInicio = Date.now();
+      render();
+    }
+
+    function comprobar(ev) {
+      ev.preventDefault();
+      const input = document.getElementById("respuesta");
+      const valor = input.value.trim();
+      if (!valor) return;
+
+      const nivel = NIVELES[estado.nivelActual];
+      const feedback = document.getElementById("feedback");
+      estado.intentosNivel++;
+
+      if (nivel.validar(valor)) {
+        // Calcular puntos del nivel
+        let puntosGanados = PUNTOS_BASE;
+        puntosGanados -= (estado.intentosNivel - 1) * PENAL_FALLO;
+        puntosGanados -= estado.pistasNivel * PENAL_PISTA;
+        if (puntosGanados < 4) puntosGanados = 4;
+        estado.puntos += puntosGanados;
+
+        feedback.innerHTML = `
+          <div class="feedback ok">
+            ✓ ¡Correcto! <strong>+${puntosGanados} puntos</strong>.
+            ${estado.nivelActual + 1 < NIVELES.length ? "Avanzando hacia la siguiente parada..." : "¡Has llegado a la Torre del Oro!"}
+          </div>`;
+
+        // Bloquear el formulario tras acertar
+        input.disabled = true;
+        document.querySelector(".form-respuesta button").disabled = true;
+        document.querySelectorAll(".acciones button").forEach(b => b.disabled = true);
+
+        setTimeout(siguienteNivel, 1700);
+      } else {
+        estado.fallos++;
+        feedback.innerHTML = `
+          <div class="feedback fail">
+            ✗ Esa no es la respuesta. Revisa el enunciado y vuelve a intentarlo.
+          </div>`;
+        input.select();
+      }
+    }
+
+    function mostrarPista() {
+      const nivel = NIVELES[estado.nivelActual];
+      const feedback = document.getElementById("feedback");
+
+      if (estado.pistasNivel >= nivel.pistas.length) {
+        feedback.innerHTML = `
+          <div class="feedback pista">
+            Ya has agotado las pistas de este nivel. La solución es:
+            <strong class="mono">${nivel.solucion}</strong>
+          </div>`;
+        return;
+      }
+
+      const pista = nivel.pistas[estado.pistasNivel];
+      estado.pistasNivel++;
+      estado.pistasUsadas++;
+      document.getElementById("contadorPistas").textContent = estado.pistasNivel;
+
+      feedback.innerHTML = `
+        <div class="feedback pista">
+          💡 <strong>Pista ${estado.pistasNivel}:</strong> ${pista}
+        </div>`;
+    }
+
+    function siguienteNivel() {
+      if (estado.nivelActual + 1 < NIVELES.length) {
+        estado.nivelActual++;
+        estado.pistasNivel = 0;
+        estado.intentosNivel = 0;
+        render();
+      } else {
+        estado.tiempoFinal = Date.now();
+        estado.pantalla = "final";
+        render();
+      }
+    }
+
+    function reiniciar() {
+      iniciarPartida();
+    }
+
+    // ============================================================
+    //  EMBLEMAS SVG — uno por cada parada
+    // ============================================================
+    function emblemaGiralda() {
+      return `<svg class="emblema" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="36" y="20" width="28" height="60" fill="#c8521c" stroke="#2a1a0d" stroke-width="1.5"/>
+        <rect x="40" y="28" width="4" height="6" fill="#2a1a0d"/>
+        <rect x="48" y="28" width="4" height="6" fill="#2a1a0d"/>
+        <rect x="56" y="28" width="4" height="6" fill="#2a1a0d"/>
+        <rect x="40" y="42" width="4" height="6" fill="#2a1a0d"/>
+        <rect x="48" y="42" width="4" height="6" fill="#2a1a0d"/>
+        <rect x="56" y="42" width="4" height="6" fill="#2a1a0d"/>
+        <rect x="40" y="56" width="4" height="6" fill="#2a1a0d"/>
+        <rect x="48" y="56" width="4" height="6" fill="#2a1a0d"/>
+        <rect x="56" y="56" width="4" height="6" fill="#2a1a0d"/>
+        <polygon points="50,8 38,20 62,20" fill="#d4a017" stroke="#2a1a0d" stroke-width="1.5"/>
+        <circle cx="50" cy="14" r="2" fill="#2a1a0d"/>
+        <rect x="32" y="80" width="36" height="6" fill="#a23d11" stroke="#2a1a0d" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    function emblemaAlcazar() {
+      return `<svg class="emblema" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 20,80 L 20,50 L 30,50 L 30,40 L 40,40 L 40,30 L 50,20 L 60,30 L 60,40 L 70,40 L 70,50 L 80,50 L 80,80 Z"
+              fill="#c8521c" stroke="#2a1a0d" stroke-width="1.5"/>
+        <rect x="30" y="50" width="6" height="6" fill="#1d4f7c"/>
+        <rect x="46" y="50" width="8" height="14" fill="#1d4f7c"/>
+        <rect x="64" y="50" width="6" height="6" fill="#1d4f7c"/>
+        <path d="M 46,64 Q 46,50 50,50 Q 54,50 54,64" fill="#d4a017"/>
+        <rect x="20" y="80" width="60" height="6" fill="#a23d11" stroke="#2a1a0d" stroke-width="1.5"/>
+        <circle cx="50" cy="18" r="2" fill="#d4a017"/>
+      </svg>`;
+    }
+
+    function emblemaPlazaEspana() {
+      return `<svg class="emblema" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 14,72 Q 50,40 86,72" fill="none" stroke="#c8521c" stroke-width="3"/>
+        <rect x="14" y="72" width="72" height="14" fill="#ead4ad" stroke="#2a1a0d" stroke-width="1.5"/>
+        <rect x="14" y="72" width="9" height="14" fill="#1d4f7c"/>
+        <rect x="32" y="72" width="9" height="14" fill="#d4a017"/>
+        <rect x="50" y="72" width="9" height="14" fill="#c8521c"/>
+        <rect x="68" y="72" width="9" height="14" fill="#1d4f7c"/>
+        <circle cx="30" cy="40" r="6" fill="#a23d11" stroke="#2a1a0d" stroke-width="1.5"/>
+        <circle cx="70" cy="40" r="6" fill="#a23d11" stroke="#2a1a0d" stroke-width="1.5"/>
+        <path d="M 50,16 L 54,30 L 50,40 L 46,30 Z" fill="#d4a017" stroke="#2a1a0d" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    function emblemaCatedral() {
+      return `<svg class="emblema" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="20" y="78" width="60" height="8" fill="#a23d11" stroke="#2a1a0d" stroke-width="1.5"/>
+        <circle cx="32" cy="60" r="9" fill="#3d6b3a" stroke="#2a1a0d" stroke-width="1.5"/>
+        <circle cx="50" cy="56" r="11" fill="#3d6b3a" stroke="#2a1a0d" stroke-width="1.5"/>
+        <circle cx="68" cy="60" r="9" fill="#3d6b3a" stroke="#2a1a0d" stroke-width="1.5"/>
+        <rect x="30" y="68" width="4" height="10" fill="#4d3823"/>
+        <rect x="48" y="64" width="4" height="14" fill="#4d3823"/>
+        <rect x="66" y="68" width="4" height="10" fill="#4d3823"/>
+        <circle cx="26" cy="58" r="2" fill="#c8521c"/>
+        <circle cx="38" cy="62" r="2" fill="#c8521c"/>
+        <circle cx="46" cy="54" r="2" fill="#c8521c"/>
+        <circle cx="54" cy="58" r="2" fill="#c8521c"/>
+        <circle cx="64" cy="58" r="2" fill="#c8521c"/>
+        <circle cx="72" cy="62" r="2" fill="#c8521c"/>
+        <path d="M 50,12 L 50,28 M 42,20 L 58,20" stroke="#d4a017" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function emblemaTorreOro() {
+      return `<svg class="emblema" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="oroGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#e8c558"/>
+            <stop offset="100%" stop-color="#a87b0c"/>
+          </linearGradient>
+        </defs>
+        <rect x="36" y="36" width="28" height="44" fill="url(#oroGrad)" stroke="#2a1a0d" stroke-width="1.5"/>
+        <rect x="36" y="36" width="28" height="6" fill="#2a1a0d" opacity="0.3"/>
+        <polygon points="36,36 32,30 68,30 64,36" fill="#a87b0c" stroke="#2a1a0d" stroke-width="1.5"/>
+        <polygon points="44,30 44,20 56,20 56,30" fill="url(#oroGrad)" stroke="#2a1a0d" stroke-width="1.5"/>
+        <polygon points="44,20 50,12 56,20" fill="#d4a017" stroke="#2a1a0d" stroke-width="1.5"/>
+        <rect x="46" y="56" width="8" height="14" fill="#2a1a0d"/>
+        <circle cx="50" cy="48" r="2" fill="#2a1a0d"/>
+        <path d="M 20,82 Q 50,90 80,82 L 80,86 Q 50,94 20,86 Z" fill="#1d4f7c" opacity="0.55"/>
+      </svg>`;
+    }
+
+    function emblemaCofre() {
+      return `<svg class="final__cofre" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cofreOro" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#f0d878"/>
+            <stop offset="100%" stop-color="#a87b0c"/>
+          </linearGradient>
+        </defs>
+        <path d="M 30,90 Q 30,50 100,50 Q 170,50 170,90 L 170,110 L 30,110 Z" fill="url(#cofreOro)" stroke="#2a1a0d" stroke-width="3"/>
+        <rect x="30" y="110" width="140" height="60" fill="#8b5a1c" stroke="#2a1a0d" stroke-width="3"/>
+        <rect x="30" y="108" width="140" height="6" fill="#2a1a0d"/>
+        <rect x="90" y="100" width="20" height="30" fill="#d4a017" stroke="#2a1a0d" stroke-width="2"/>
+        <circle cx="100" cy="120" r="3" fill="#2a1a0d"/>
+        <rect x="40" y="120" width="120" height="2" fill="#2a1a0d" opacity="0.3"/>
+        <rect x="40" y="140" width="120" height="2" fill="#2a1a0d" opacity="0.3"/>
+        <circle cx="70" cy="75" r="4" fill="#fff" opacity="0.6"/>
+        <circle cx="125" cy="68" r="3" fill="#fff" opacity="0.5"/>
+      </svg>`;
+    }
+
+    // -------- ARRANQUE --------
+    render();
+  </script>
+</body>
+</html>
